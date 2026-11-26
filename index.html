@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Portfolio personnel d'un développeur web débutant."
+    />
+
+    <title>Mon Portfolio | Développeur Web</title>
+  </head>
+
+  <body>
+    <!-- ========================= -->
+    <!-- 1. EN-TÊTE ET NAVIGATION -->
+    <!-- ========================= -->
+
+    <header>
+      <h1>Mon Portfolio</h1>
+
+      <p>Bienvenue sur mon espace personnel !</p>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#travail">Travail</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ========================= -->
+    <!-- 2. CONTENU PRINCIPAL -->
+    <!-- ========================= -->
+
+    <main>
+      <!-- SECTION ACCUEIL -->
+
+      <section id="accueil">
+        <h2>Accueil</h2>
+
+        <h3>Bonjour, je suis Marcel !</h3>
+
+        <p>
+          Bienvenue sur mon Portfolio. Je suis un développeur web débutant
+          passionné par la création de sites web et les nouvelles technologies.
+        </p>
+
+        <p>Découvrez mon parcours, mes projets et mes compétences.</p>
+
+        <a href="#apropos">En savoir plus sur moi</a>
+      </section>
+
+      <!-- ========================= -->
+      <!-- SECTION À PROPOS -->
+      <!-- ========================= -->
+
+      <section id="apropos">
+        <h2>À propos de moi</h2>
+
+        <figure>
+          <img
+            src="images/me.jpeg"
+            alt="Photo de profil de Marcel"
+            width="200"
+          />
+
+          <figcaption>Ma photo de profil</figcaption>
+        </figure>
+
+        <p>
+          Je m'appelle Marcel et je suis un apprenant en développement web. Je
+          me forme actuellement aux technologies du web. Mon objectif est de
+          devenir développeur Full Stack et de concevoir des applications web
+          modernes, pratiques et accessibles.
+        </p>
+      </section>
+
+      <!-- ========================= -->
+      <!-- SECTION TRAVAIL -->
+      <!-- ========================= -->
+
+      <section id="travail">
+        <h2>Mes projets</h2>
+
+        <p>
+          Voici quelques exemples de projets réalisés dans le cadre de mon
+          apprentissage.
+        </p>
+
+        <table border="1">
+          <caption>
+            Présentation de mes projets web
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Nom du projet</th>
+              <th scope="col">Description</th>
+              <th scope="col">Lien</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Essaie 1</td>
+
+              <td>1er essaie ...</td>
+
+              <td>
+                <a href="#">Voir le projet</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Essaie 2</td>
+
+              <td>2ème essaie ...</td>
+
+              <td>
+                <a href="#"> Voir le projet </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Essaie 3</td>
+
+              <td>3ème essaie ...</td>
+
+              <td>
+                <a href="#"> Voir le projet </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========================= -->
+      <!-- SECTION CV -->
+      <!-- ========================= -->
+
+      <section id="cv">
+        <h2>Mon Curriculum Vitae</h2>
+
+        <p>
+          Consultez ou téléchargez mon CV pour découvrir mon parcours et mes
+          compétences.
+        </p>
+
+        <a href="Documents/CV.pdf" download> Télécharger mon CV </a>
+
+        <h3>Ma présentation audio</h3>
+
+        <p>Découvrez une courte présentation de mon profil.</p>
+
+        <audio controls muted>
+          <source src="Documents/presentation.mp3" type="audio/mpeg" />
+        </audio>
+      </section>
+
+      <!-- ========================= -->
+      <!-- SECTION CONTACT -->
+      <!-- ========================= -->
+
+      <section id="contact">
+        <h2>Me contacter</h2>
+
+        <p>
+          Vous souhaitez collaborer avec moi ou discuter d'un projet ? N'hésitez
+          pas à me contacter.
+        </p>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Formulaire de contact</legend>
+
+            <!-- Champ nom -->
+
+            <p>
+              <label for="nom">Nom complet :</label>
+
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Entrez votre nom"
+                required
+              />
+            </p>
+
+            <!-- Champ email -->
+
+            <p>
+              <label for="email">Adresse e-mail :</label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="exemple@email.com"
+                required
+              />
+            </p>
+
+            <!-- Champ Numéro de téléphone -->
+
+            <p>
+              <label for="telephone">Numéro de téléphone :</label>
+
+              <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                placeholder="votre numéro de téléphone"
+                required
+              />
+            </p>
+
+            <!-- Champ message -->
+
+            <p>
+              <label for="message">Votre message :</label>
+
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                cols="30"
+                placeholder="Écrivez votre message ici..."
+                required
+              ></textarea>
+            </p>
+
+            <!-- Bouton d'envoi -->
+
+            <button type="submit">Envoyer le message</button>
+          </fieldset>
+        </form>
+      </section>
+    </main>
+
+    <!-- ========================= -->
+    <!-- 3. PIED DE PAGE -->
+    <!-- ========================= -->
+
+    <footer>
+      <p>&copy; 2026 Marcel - Tous droits réservés.</p>
+    </footer>
+  </body>
+</html>
