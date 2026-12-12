@@ -1,0 +1,438 @@
+/* =========================================================
+   1. PALETTE ET BASE DU SITE
+   Variables de couleurs, dimensions, et règles communes.
+========================================================= */
+:root {
+  --fond: #f5f8f7;
+  --surface: #ffffff;
+  --primaire: #287c78;
+  --primaire-fonce: #1d615e;
+  --accent: #d49b62;
+  --texte: #263b3a;
+  --texte-doux: #607574;
+  --bordure: #dce8e5;
+  --ombre: 0 12px 32px rgba(35, 75, 71, 0.09);
+  --rayon: 18px;
+  --largeur: 1080px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  color: var(--texte);
+  background: var(--fond);
+  font:
+    16px/1.7 "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+/* =========================================================
+   2. TYPOGRAPHIE ET LIENS
+   Tailles adaptatives avec clamp() et focus visible.
+========================================================= */
+h1,
+h2,
+h3,
+p,
+figure {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+h1 {
+  margin-bottom: 8px;
+  color: var(--primaire-fonce);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+h2 {
+  margin-bottom: 18px;
+  color: var(--primaire-fonce);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+}
+a {
+  color: var(--primaire-fonce);
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+a:hover {
+  color: #a76d35;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+audio:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   3. EN-TÊTE ET NAVIGATION
+   Dégradé apaisant, liens arrondis, hover animé.
+========================================================= */
+header {
+  padding: 34px 22px 24px;
+  color: #f7fbfa;
+  text-align: center;
+  background: linear-gradient(135deg, #245e5b, #398985);
+  border-bottom: 5px solid rgba(212, 155, 98, 0.8);
+}
+header h1 {
+  color: #fff;
+}
+header > p {
+  margin-bottom: 22px;
+  color: #e2f0ed;
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav a {
+  display: inline-block;
+  padding: 9px 15px;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+}
+nav a:hover,
+nav a:focus-visible {
+  color: var(--primaire-fonce);
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   4. CONTENU PRINCIPAL ET SECTIONS
+   Largeur maximale, cartes et légère animation d'entrée.
+========================================================= */
+main {
+  width: min(var(--largeur), calc(100% - 40px));
+  margin: 34px auto;
+}
+main section {
+  margin: 24px 0;
+  padding: clamp(22px, 4vw, 42px);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  animation: apparition 0.65s ease both;
+}
+main section:nth-of-type(2) {
+  animation-delay: 0.07s;
+}
+main section:nth-of-type(3) {
+  animation-delay: 0.14s;
+}
+main section:nth-of-type(4) {
+  animation-delay: 0.21s;
+}
+main section:nth-of-type(5) {
+  animation-delay: 0.28s;
+}
+main section > p {
+  max-width: 75ch;
+  color: var(--texte-doux);
+}
+#accueil {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff 55%, #e6f2ef);
+}
+#accueil::after {
+  position: absolute;
+  right: -42px;
+  bottom: -70px;
+  width: 190px;
+  height: 190px;
+  content: "";
+  background: rgba(212, 155, 98, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+#accueil > a,
+#cv > a,
+button[type="submit"] {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 18px;
+  color: #fff;
+  text-decoration: none;
+  background: var(--primaire);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 5px 14px rgba(40, 124, 120, 0.2);
+  cursor: pointer;
+}
+#accueil > a:hover,
+#cv > a:hover,
+button[type="submit"]:hover {
+  color: #fff;
+  background: var(--primaire-fonce);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   5. PHOTO DE PROFIL
+   Recadrage circulaire, ombre et léger agrandissement au hover.
+========================================================= */
+figure {
+  width: min(100%, 260px);
+  margin: 8px auto 22px;
+  text-align: center;
+}
+figure img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+  margin: auto;
+  object-fit: cover;
+  object-position: center;
+  border: 6px solid #e2efec;
+  border-radius: 50%;
+  box-shadow: 0 10px 28px rgba(29, 97, 94, 0.18);
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
+figure img:hover {
+  filter: saturate(1.08);
+  transform: scale(1.04);
+  box-shadow: 0 14px 34px rgba(29, 97, 94, 0.25);
+}
+figcaption {
+  margin-top: 10px;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* =========================================================
+   6. TABLEAU DES PROJETS
+   Zébrage des lignes, en-tête contrasté et effet au survol.
+========================================================= */
+#travail {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+caption {
+  padding: 10px;
+  color: var(--texte-doux);
+  font-weight: 600;
+  text-align: left;
+}
+th,
+td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+}
+th {
+  color: #fff;
+  background: var(--primaire-fonce);
+}
+tbody tr {
+  background: #fff;
+  transition: background-color 0.18s ease;
+}
+tbody tr:nth-child(even) {
+  background: #f2f8f6;
+}
+tbody tr:hover {
+  background: #e4f1ee;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================================
+   7. CV ET LECTEUR AUDIO
+   Lecteur natif fluide et de largeur raisonnable.
+========================================================= */
+#cv audio {
+  display: block;
+  width: min(100%, 420px);
+  margin-top: 12px;
+  accent-color: var(--primaire);
+}
+
+/* =========================================================
+   8. FORMULAIRE DE CONTACT
+   Champs confortables, focus coloré et bouton cohérent.
+========================================================= */
+form {
+  max-width: 680px;
+  margin-top: 22px;
+}
+fieldset {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
+  background: #f8fbfa;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+}
+legend {
+  padding: 0 8px;
+  color: var(--primaire-fonce);
+  font-weight: 700;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--texte);
+  font-weight: 650;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  color: var(--texte);
+  font: inherit;
+  background: #fff;
+  border: 1px solid #cbdad6;
+  border-radius: 10px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #829391;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--primaire);
+  box-shadow: 0 0 0 4px rgba(40, 124, 120, 0.13);
+}
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+button[type="submit"] {
+  font: inherit;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* =========================================================
+   9. PIED DE PAGE
+   Rappel de la palette du site.
+========================================================= */
+footer {
+  padding: 24px 20px;
+  color: #e8f2f0;
+  text-align: center;
+  background: #234d4b;
+  border-top: 4px solid var(--accent);
+}
+footer p {
+  margin: 0;
+}
+
+/* =========================================================
+   10. ANIMATION D'APPARITION
+   Mouvement bref et discret à l'affichage des sections.
+========================================================= */
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   11. RESPONSIVE DESIGN
+   Réorganise espacements, navigation et tableau sur mobile.
+========================================================= */
+@media (max-width: 640px) {
+  header {
+    padding: 28px 16px 20px;
+  }
+  nav ul {
+    gap: 6px;
+  }
+  nav a {
+    padding: 8px 11px;
+    font-size: 0.92rem;
+  }
+  main {
+    width: min(calc(100% - 24px), var(--largeur));
+    margin: 18px auto;
+  }
+  main section {
+    margin: 16px 0;
+    padding: 22px 18px;
+  }
+  th,
+  td {
+    min-width: 115px;
+    padding: 10px;
+    font-size: 0.92rem;
+  }
+  figure img {
+    width: 175px;
+    height: 175px;
+  }
+}
+
+/* =========================================================
+   12. ACCESSIBILITÉ
+   Réduit les animations si la personne l'a demandé dans son OS.
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
